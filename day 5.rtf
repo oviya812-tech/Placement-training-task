@@ -1,0 +1,271 @@
+{\rtf1\ansi\ansicpg1252\deff0\nouicompat\deflang1033{\fonttbl{\f0\fnil\fcharset0 Calibri;}{\f1\fnil\fcharset1 Cambria Math;}{\f2\fnil Calibri;}}
+{\colortbl ;\red0\green77\blue187;\red255\green0\blue0;}
+{\*\generator Riched20 10.0.19041}{\*\mmathPr\mmathFont1\mwrapIndent1440 }\viewkind4\uc1 
+\pard\sa200\sl276\slmult1\f0\fs22\lang9                                                              \cf1\ul\b\fs32 DAY 5\par
+\cf2\ulnone\line 1.\fs28 Program Using Switch Case and function Methods in Java:\fs32\par
+\cf0\b0\fs22 import java.util.*;\par
+class Sample\par
+\{\par
+static int reverse(int n)\par
+\{\par
+int rev=0;\par
+while(n!=0)\par
+\{\par
+rev=rev*10+(n%10);\par
+n=n/10;\par
+\}\par
+return rev;\par
+\}\par
+static void check_adam(int n)\par
+\{\par
+int sq=n*n;\par
+int r=reverse(n);\par
+int sqr=r*r;\par
+int r1=reverse(sqr);\par
+if(r1==sq)\par
+System.out.println("Adam number");\par
+else\par
+System.out.println("not Adam");\par
+\}\par
+static void prime()\par
+\{\par
+Scanner sc=new Scanner(System.in);\par
+int p=sc.nextInt();\par
+int c=0;\par
+for(int i=2;i<=Math.sqrt(p);i++)\par
+\{\par
+if(p%i==0)\par
+\{\par
+c++;\par
+break;\par
+\}\par
+\}\par
+if(c==0)\par
+System.out.println("Prime");\par
+else\par
+System.out.println("Not Prime");\par
+\}\par
+static String check_happy()\par
+\{\par
+Scanner sc=new Scanner(System.in);\par
+int h=sc.nextInt();\par
+while(h>9)\par
+\{\par
+int sum=0;\par
+while(h>0)\par
+\{\par
+sum=sum+(h%10)*(h%10);\par
+h=h/10;\par
+\}\par
+h=sum;\par
+\}\par
+if(h==1 || h==7)\par
+return "Happy number";\par
+else\par
+return "Not Happy";\par
+\}\par
+\par
+public static void main(String arg[])\par
+\{\par
+Scanner sc=new Scanner(System.in);\par
+    int ch=0;\par
+    do\{\par
+System.out.println("1.Adam's Number");\par
+System.out.println("2.Reverse Number");\par
+System.out.println("3.Prime number");\par
+System.out.println("4.Happy number");\par
+        System.out.println("5.Exit");\par
+ch=sc.nextInt();\par
+switch(ch)\par
+\{\par
+case 1:\par
+int num=sc.nextInt();\par
+check_adam(num);\par
+break;\par
+case 2:\par
+int rnum=sc.nextInt();\par
+System.out.println(reverse(rnum));\par
+break;\par
+case 3:\par
+prime();\par
+break;\par
+case 4:\par
+System.out.println(check_happy());\par
+break;\par
+default:\par
+System.out.println("end the program");\par
+\}\par
+    \}while(ch!=5);\par
+\}\par
+\}\line\line\cf2\b\fs28 Output:\line\par
+\cf0\b0\fs24 1.Adam's Number\par
+2.Reverse Number\par
+3.Prime number\par
+4.Happy number\par
+5.Exit\par
+1\par
+54\par
+not Adam\par
+1.Adam's Number\par
+2.Reverse Number\par
+3.Prime number\par
+4.Happy number\par
+5.Exit\par
+2\par
+753825\par
+528357\par
+1.Adam's Number\par
+2.Reverse Number\par
+3.Prime number\par
+4.Happy number\par
+5.Exit\par
+3\par
+5\par
+Prime\par
+1.Adam's Number\par
+2.Reverse Number\par
+3.Prime number\par
+4.Happy number\par
+5.Exit\par
+4\par
+3467\par
+Not Happy\par
+1.Adam's Number\par
+2.Reverse Number\par
+3.Prime number\par
+4.Happy number\par
+5.Exit\par
+5\par
+end the program\line\line\b ---------------------------------------------------------------------------------------------------------------\line\par
+\cf2\fs28 2.Factorial:\par
+\line\cf0\b0\fs24 import java.util.*;\par
+class fact\{\par
+    public static int fact(int n)\{\par
+        if(n==0)\par
+            return 1;\par
+        return n*fact(n-1);\par
+    \}\par
+    public static void main(String arg[])\{\par
+        Scanner sc=new Scanner(System.in);\par
+        int num=sc.nextInt();\par
+        System.out.print(fact(num));\par
+    \}\par
+\}\line\fs28\line\cf2\b Output:\line\line\cf0\b0\fs24 5\par
+120\par
+\b ---------------------------------------------------------------------------------------------------------------\line\cf1 3.The Secret Locker Verification\cf2\par
+\par
+\cf1 Concepts: \cf2 Functions, looping and number manipulation.\par
+Problem Statement\par
+\cf0 During a treasure hunt competition, Vikram discovers a digital locker that accepts only special numerical passwords. According to the instructions displayed on the locker, a password is considered valid when the sum of its individual digits is equal to the product of its individual digits.\par
+Vikram has collected several possible passwords but does not want to verify each password manually. He decides to develop a reusable verification module that determines whether a given password satisfies the locker\rquote s security condition.\par
+Write a Java program to help Vikram identify valid passwords.\par
+\cf1\par
+\cf2 Input Format:\cf1\par
+\cf0 A single positive integer N representing the password.\par
+\cf2 Output Format:\par
+\cf0 Print "Accepted" if the password is valid. Otherwise, print "Rejected".\par
+\cf2 Sample Input 1:\par
+\cf0 123\par
+\cf2 Sample Output 1:\par
+\cf0 Accepted\cf2\par
+Sample Input 2:\par
+\cf0 234\cf2\par
+Sample Output 2:\par
+\cf0 Rejected\par
+\cf2 Sample Input 3:\par
+\cf0 1124\cf2\par
+Sample Output 3:\par
+\cf0 Accepted\par
+\cf1 Constraints:\cf2\par
+\cf0 1 \f1\u8804?\f0  N \f1\u8804?\f0  10\f1\u8313?\f2\par
+Define separate functions digitSum(int n) and digitProduct(int n).\par
+String conversion is not allowed.\line\line\cf1\ul\f0\lang1033 using recursion\ulnone :\cf0\f2\line\line\b0\f0\lang1033 import java.util.*;\par
+class Sample\par
+    \{\par
+        public static void process(int n,int s,int p)\par
+        \{\par
+            if(n==0)\par
+            \{\par
+                if(s==p)\par
+                System.out.println("Accepted");\par
+                else\par
+                    System.out.println("Rejected");\par
+                return;\par
+            \}\par
+            s=s+(n%10);\par
+            p=p*(n%10);\par
+            n=n/10;\par
+            process(n,s,p);\par
+            return;\par
+        \}\par
+        public static void main(String arg[])\par
+        \{\par
+            Scanner sc=new Scanner(System.in);\par
+            int num=sc.nextInt();\par
+            int sum=0,prod=1;\par
+            process(num,sum,prod);\par
+        \}\par
+    \}\par
+\b ---------------------------------------------------------------------------------------------------------------\line\cf2 4.Reverse a number using recursion\line\line\cf0\b0 import java.util.*;\par
+class Main \{\par
+    static int rev=0;\par
+    public static int reverse(int n)\{\par
+        if(n==0) \{\par
+            return rev;\par
+    \}\par
+       rev=rev*10+(n%10);\par
+       return reverse(n/10);\par
+    \}\par
+public static void main(String[] arg) \{\par
+        Scanner sc = new Scanner(System.in);\par
+        int num=sc.nextInt();\par
+    System.out.println(reverse(num));\par
+    \}\par
+\}\line\line\cf2\b Output:\par
+\line\cf0\b0 12345\par
+54321\par
+\b ---------------------------------------------------------------------------------------------------------------\line\cf2\fs28 4.Fibonacci using recursion:\line\line\cf0\b0\fs24 import java.util.*;\par
+class Fib \{\par
+    public static int fibb(int n)\{\par
+        if(n==0)\par
+            return 0;\par
+        if(n==1)\par
+            return 1;\par
+            return fibb(n-1)+fibb(n-2);\par
+        \}\par
+    public static void main(String[] arg) \{\par
+        Scanner sc = new Scanner(System.in);\par
+        int n=sc.nextInt();\par
+        for(int i=0;i<n;i++)\par
+    System.out.println(fibb(i)+" ");\par
+    \}\par
+\}\line\fs28\line\cf2\b Output:\cf0\par
+\b0\fs24 5\par
+0 1 1 2 3 \line\b ---------------------------------------------------------------------------------------------------------------\b0\par
+\cf2\b\fs28 5.Fibonacci using array:\cf0\fs24\line\line\b0 import java.util.*;\par
+class Fib \{\par
+    static int arr[]=new int[10];\par
+    public static int fibb(int n)\{\par
+        if(n==0)\par
+            return 0;\par
+        if(n==1)\par
+            return 1;\par
+           if(arr[n]!=-1)\par
+               return arr[n];\par
+        return arr[n]=fibb(n-1)+fibb(n-2);\par
+        \}\par
+    public static void main(String[] arg) \{\par
+        Arrays.fill(arr,-1);\par
+        Scanner sc = new Scanner(System.in);\par
+        int n=sc.nextInt();\par
+        for(int i=0;i<n;i++)\par
+    System.out.print(fibb(i)+" ");\par
+    \}\par
+\}\par
+\line\cf2\b Output:\line\cf0\b0 5\par
+0 1 1 2 3 \line\b ---------------------------------------------------------------------------------------------------------------\par
+\cf2\par
+\b0\fs28\par
+\cf0\lang9\par
+}
+ 
