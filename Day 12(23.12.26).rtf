@@ -1,0 +1,715 @@
+{\rtf1\ansi\ansicpg1252\deff0\nouicompat\deflang1033{\fonttbl{\f0\fnil\fcharset0 Calibri;}{\f1\fnil Calibri;}{\f2\fnil\fcharset1 Cambria Math;}{\f3\fnil Cambria Math;}{\f4\fnil\fcharset0 Cambria Math;}}
+{\colortbl ;\red0\green77\blue187;\red255\green0\blue0;}
+{\*\generator Riched20 10.0.19041}{\*\mmathPr\mmathFont2\mwrapIndent1440 }\viewkind4\uc1 
+\pard\sa200\sl276\slmult1\f0\fs24\lang9                                                                       \cf1\b DAY 12\cf0\b0\par
+\cf2\b 1.The International Courier Booking System\cf0\b0\par
+Difficulty: Basic to Intermediate\par
+Concepts: Parameterized constructors, constructor overloading, this keyword and instance methods.\par
+\cf2\b Problem Statement\cf0\b0\par
+An international courier company managed by Christopher provides three different delivery services to its customers. Some customers prefer regular delivery, while others require faster transportation or additional insurance protection for valuable packages.\par
+The company charges \u8377?40 per kilogram for every package. Express delivery requires an additional charge of \u8377?100. Customers selecting insured delivery must pay an additional insurance charge equal to 2% of the declared package value.\par
+The booking system must support three different ways of registering a package depending on the information provided by the customer.\par
+When only the package identification number and weight are provided, regular delivery is automatically selected. When an express delivery option is provided, the corresponding delivery charge must be included. When the declared package value is also provided, the insurance charge must be calculated in addition to any applicable express delivery charge.\par
+Write a Java program that creates courier booking objects using different constructors and calculates their final transportation charges.\par
+Class and Method Requirements\par
+Define a class named CourierBooking containing:\par
+\cf2\b Instance variables:\par
+\cf0\b0 int packageId\par
+double weight\par
+boolean expressDelivery\par
+double declaredValue\par
+Overloaded constructors:\par
+CourierBooking(int packageId, double weight)\par
+CourierBooking(int packageId, double weight, boolean expressDelivery)\par
+CourierBooking(int packageId, double weight, boolean expressDelivery, double declaredValue)\par
+\cf2\b Methods:\cf0\b0\par
+double calculateCharge() \f1\endash  Calculates the total delivery charge.\par
+void displayBooking() \endash  Displays the package ID and final charge.\par
+Use the this keyword to initialize instance variables.\par
+\cf2\b Input Format\cf0\b0\par
+The first line contains an integer T representing the booking type.\par
+T = 1: Regular booking.\par
+T = 2: Booking with a delivery preference.\par
+T = 3: Booking with a delivery preference and insurance.\par
+For T = 1, the second line contains the package ID and weight.\par
+For T = 2, the second line contains the package ID, weight and express delivery option.\par
+For T = 3, the second line contains the package ID, weight, express delivery option and declared package value.\par
+The express delivery option is represented by 1 for express delivery and 0 for regular delivery.\par
+\cf2\b Output Format\cf0\b0\par
+The first line contains the package ID.\par
+The second line contains the total delivery charge rounded to two decimal places.\par
+\b Sample Input 1:\b0\par
+1\par
+101 5\par
+\b Sample Output 1\b0 :\par
+101\par
+200.00\par
+\b Sample Input 2:\b0\par
+2\par
+102 3 1\par
+\b Sample Output 2:\b0\par
+102\par
+220.00\par
+\b Sample Input 3:\b0\par
+2\par
+103 4 0\par
+\b Sample Output 3:\b0\par
+103\par
+160.00\par
+\b Sample Input 4:\b0\par
+3\par
+104 5 1 10000\par
+\b Sample Output 4:\par
+\b0 104\par
+500.00\par
+\b Sample Input 5:\b0\par
+3\par
+105 2.5 0 5000\par
+\b Sample Output 5:\par
+\b0 105\par
+200.00\par
+\b Sample Input 6:\par
+\b0 1\par
+106 0.5\par
+\b Sample Output 6\b0 :\par
+106\par
+20.00\par
+\cf2\b Constraints\cf0\b0\par
+1 \f2\u8804?\f0  T \f2\u8804?\f0  3\par
+1 \f2\u8804?\f0  packageId \f2\u8804?\f0  10\f2\u8310?\f1\par
+0.5 \f2\u8804?\f0  weight \f2\u8804?\f0  100\par
+0 \f2\u8804?\f0  declaredValue \f2\u8804?\f0  10\f2\u8311?\f1\par
+The express delivery option must be either 0 or 1.\par
+Constructor overloading must be implemented.\par
+The appropriate constructor must be invoked based on the booking type.\par
+Delivery charges must be calculated inside an instance method.\par
+Expected time complexity: O(1).\par
+Expected auxiliary space complexity: O(1).\line\line\cf2\b\f0\lang1033 Program:\par
+\cf0\b0 import java.util.*;\par
+public class Main\{\par
+    public static void main(String[] args)\{\par
+        Scanner sc=new Scanner(System.in);\par
+        int t=sc.nextInt();\par
+        CourierBooking obj;\par
+        if(t==1)\{\par
+            int packageId=sc.nextInt();\par
+            double weight=sc.nextDouble();\par
+            obj=new CourierBooking(packageId,weight);\par
+        \}\par
+        else if(t==2)\{\par
+            int packageId=sc.nextInt();\par
+            double weight=sc.nextDouble();\par
+            boolean expressDelivery=sc.nextInt()==1;\par
+            obj=new CourierBooking(packageId,weight,expressDelivery);\par
+        \}\par
+        else\{\par
+            int packageId=sc.nextInt();\par
+            double weight=sc.nextDouble();\par
+            boolean expressDelivery=sc.nextInt()==1;\par
+            double declaredValue=sc.nextDouble();\par
+            obj=new CourierBooking(packageId,weight,expressDelivery,declaredValue);\par
+        \}\par
+        System.out.println(obj.packageId);\par
+        System.out.printf("%.2f%n",obj.calculate());\par
+    \}\par
+\}\par
+class CourierBooking\{\par
+    int packageId;\par
+    double weight;\par
+    boolean expressDelivery;\par
+    double declaredValue;\par
+    CourierBooking(int packageId,double weight)\{\par
+        this.packageId=packageId;\par
+        this.weight=weight;\par
+    \}\par
+    CourierBooking(int packageId,double weight,boolean expressDelivery)\{\par
+        this.packageId=packageId;\par
+        this.weight=weight;\par
+        this.expressDelivery=expressDelivery;\par
+    \}\par
+    CourierBooking(int packageId,double weight,boolean expressDelivery,double declaredValue)\{\par
+        this.packageId=packageId;\par
+        this.weight=weight;\par
+        this.expressDelivery=expressDelivery;\par
+        this.declaredValue=declaredValue;\par
+    \}\par
+    public double calculate()\{\par
+        double res=0;\par
+        res=weight*40;\par
+        if(expressDelivery==true)\par
+            res=res+100;\par
+        if(declaredValue!=0)\par
+            res=res+((declaredValue*2)/100);\par
+        return res;\par
+    \}\par
+\}\par
+\cf2\b OR\cf0\b0\par
+import java.util.*;\par
+class Bank\par
+\{\par
+int id=0,exp=0;\par
+double wei=0,val=0;\par
+Bank(int id,double wei)\par
+\{\par
+this.id=id;\par
+this.wei=wei;\par
+\}\par
+Bank(int id,double wei,int exp)\par
+\{\par
+this.id=id;\par
+this.wei=wei;\par
+this.exp=exp;\par
+\}\par
+Bank(int id,double wei,int exp,double val)\par
+\{\par
+this.id=id;\par
+this.wei=wei;\par
+this.exp=exp;\par
+this.val=val;\par
+\}\par
+public double calculate()\par
+\{\par
+double res=0;\par
+res=wei*40;\par
+if(exp==1)\par
+res=res+100;\par
+if(val!=0)\par
+res=res+((val*2)/100);\par
+return res;\par
+\}\par
+public void print()\par
+\{\par
+System.out.print(id+" ");\par
+System.out.printf("%.2f\\n",calculate());\par
+\}\par
+public static void main(String arg[])\par
+\{\par
+Scanner sc=new Scanner(System.in);\par
+int ch=sc.nextInt();\par
+switch(ch)\par
+\{\par
+case 1:\par
+int id1=sc.nextInt();\par
+double w1=sc.nextDouble();\par
+Bank b1=new Bank(id1,w1);\par
+b1.print();\par
+break;\par
+case 2:\par
+int id2=sc.nextInt();\par
+double w2=sc.nextDouble();\par
+int exp2=sc.nextInt();\par
+Bank b2=new Bank(id2,w2,exp2);\par
+b2.print();\par
+break;\par
+case 3:\par
+int id3=sc.nextInt();\par
+double w3=sc.nextDouble();\par
+int exp3=sc.nextInt();\par
+double val=sc.nextDouble();\par
+Bank b3=new Bank(id3,w3,exp3,val);\par
+b3.print();\par
+break;\par
+\}\par
+\}\par
+\}\par
+---------------------------------------------------------------------------------------------------------------\par
+\cf2\b                                                        2.  Single inheritance\par
+\cf0\b0 import java.util.*;\par
+class Main\{\par
+    public static void main(String arg[])\{\par
+        Rect r1=new Rect();\par
+        r1.get(14);\par
+        r1.print();\par
+        r1.getRect(10,20);\par
+        r1.display();\par
+    \}\par
+\}\par
+public class Circle\{\par
+    int rad=0;\par
+    public void get(int r)\{\par
+        rad=r;\par
+    \}\par
+    public void print()\{\par
+        System.out.println(3.14*rad*rad);\par
+    \}\par
+\}\par
+public class Rect extends Circle\{\par
+    int len,br;\par
+    public void getRect(int l,int b)\{\par
+        len=l;\par
+        br=b;\par
+    \}\par
+    public void display()\{\par
+        System.out.println(len*br);\par
+    \}\par
+\}\line\line\cf2\b Output:\par
+\cf0\b0 615.44\par
+200\par
+---------------------------------------------------------------------------------------------------------------\par
+\cf2\b 3.Single inheritance using constructor\par
+\cf0\b0\par
+import java.util.*;\par
+public class Main\{\par
+    public static void main(String[] args)\{\par
+        Rect r1=new Rect(14,10,20);\par
+        r1.print();\par
+        r1.display();\par
+    \}\par
+\}\par
+class Circle\{\par
+    int rad;\par
+    Circle(int r)\{\par
+        rad=r;\par
+    \}\par
+    void print()\{\par
+        System.out.println(3.14*rad*rad);\par
+    \}\par
+\}\par
+class Rect extends Circle\{\par
+    int len,br;\par
+    Rect(int r,int l,int b)\{\par
+        super(r);\par
+        len=l;\par
+        br=b;\par
+    \}\par
+    void display()\{\par
+        System.out.println(len*br);\par
+    \}\par
+\}\par
+---------------------------------------------------------------------------------------------------------------\par
+\cf2\b 4.Final class:\cf0\b0\par
+import java.util.*;\par
+class Main\par
+\{\par
+public static void main(String arg[])\par
+\{\par
+Rect r1=new Rect(14,10,20);\par
+r1.print();\par
+\}\par
+\}\par
+\ul public final class Circle\ulnone\par
+\{\par
+int rad=0;\par
+public Circle(int r)\par
+\{\par
+rad=r;\par
+\}\par
+public void print()\par
+\{\par
+System.out.println(3.14*rad*rad);\par
+\}\par
+\}\par
+public class Rect extends Circle\par
+\{\par
+int len,br;\par
+public Rect(int r,int l,int b)\par
+\{\par
+super(r);\par
+len=l;\par
+br=b;\par
+\}\par
+public void print()\par
+\{\par
+super.print();\par
+System.out.println(len*br);\par
+\}\par
+\}\line\line\cf2\b Output:\cf0\b0\par
+ERROR!\par
+Main.java:22: error: cannot inherit from final Circle\par
+public class Rect extends Circle\par
+                          ^\par
+1 error\par
+error: compilation failed\par
+---------------------------------------------------------------------------------------------------------------\par
+\cf2\b 5.Final Method:\cf0\b0\par
+import java.util.*;\par
+class Main\par
+\{\par
+public static void main(String arg[])\par
+\{\par
+Rect r1=new Rect(14,10,20);\par
+r1.print();\par
+\}\par
+\}\par
+public class Circle\par
+\{\par
+int rad=0;\par
+public Circle(int r)\par
+\{\par
+rad=r;\par
+\}\par
+\ul public final void print()\ulnone\par
+\{\par
+System.out.println(3.14*rad*rad);\par
+\}\par
+\}\par
+public class Rect extends Circle\par
+\{\par
+int len,br;\par
+public Rect(int r,int l,int b)\par
+\{\par
+super(r);\par
+len=l;\par
+br=b;\par
+\}\par
+public void print()\par
+\{\par
+super.print();\par
+System.out.println(len*br);\par
+\}\par
+\}\par
+\cf2\b Output:\cf0\b0\par
+ERROR!\par
+Main.java:31: error: print() in Rect cannot override print() in Circle\par
+public void print()\par
+            ^\par
+  overridden method is final\par
+1 error\par
+error: compilation failed\par
+---------------------------------------------------------------------------------------------------------------\par
+\cf2\b\fs28 6.The Employee Transportation Allowance System\cf0\b0\fs24\par
+Concepts: Single inheritance, extends keyword, super keyword and inherited methods.\par
+\cf2\b Problem Statement\cf0\b0\par
+A multinational organization managed by Mr. Alexander maintains a digital record of its employees containing their identification numbers, names and basic salaries.\par
+The organization recently introduces a transportation allowance for employees who travel long distances to reach their workplace. The human resources manager, Harini, decides to extend the existing employee management system instead of developing an entirely new system.\par
+Employees travelling up to 10 kilometres receive an allowance equal to 5% of their basic salary. Employees travelling more than 10 kilometres but not exceeding 30 kilometres receive 10%, while employees travelling more than 30 kilometres receive 15%.\par
+The extended employee record must reuse the existing employee information and include the travelling distance and transportation allowance calculation.\par
+Write a Java program to calculate the final salary of an employee using inheritance.\par
+Class and Method Requirements\par
+Parent class: Employee\par
+\cf2\b Instance variables:\cf0\b0\par
+int employeeId\par
+String employeeName\par
+double basicSalary\par
+\cf2\b Constructor:\cf0\b0\par
+- Employee(int id, String name, double salary)\par
+Method:\par
+- void displayEmployee()\par
+Child class: TransportEmployee extends Employee\par
+\cf2\b Instance variable:\cf0\b0\par
+- int distance\par
+Constructor:\par
+- TransportEmployee(int id, String name, double salary, int distance)\par
+\cf2\b Methods:\cf0\b0\par
+double calculateAllowance()\par
+double calculateFinalSalary()\par
+void displaySalaryDetails()\par
+\cf2\b Use the super keyword to invoke the parent class constructor.\par
+\cf0\b0 Employee\par
+employeeId, employeeName\par
+basicSalary\par
+displayEmployee()\par
+extends\par
+TransportEmployee\par
+distance\par
+calculateAllowance()\par
+calculateFinalSalary()\par
+displaySalaryDetails()\par
+\cf2\b Input Format\cf0\b0\par
+The first line contains the employee ID.\par
+The second line contains the employee name.\par
+The third line contains the basic salary.\par
+The fourth line contains the travelling distance in kilometres.\par
+\cf2\b Output Format\cf0\b0\par
+The first line contains the employee ID and name.\par
+The second line contains the transportation allowance.\par
+The third line contains the final salary.\par
+Display monetary values rounded to two decimal places.\par
+\b Sample Input 1:\b0\par
+101\par
+Arjun\par
+20000\par
+8\par
+\b Sample Output 1:\b0\par
+101 Arjun\par
+1000.00\par
+21000.00\par
+\b Sample Input 2:\b0\par
+102\par
+Jessica\par
+30000\par
+20\par
+\b Sample Output 2:\b0\par
+102 Jessica\par
+3000.00\par
+33000.00\par
+\b Sample Input 3:\b0\par
+103\par
+Vikram\par
+40000\par
+45\par
+\b Sample Output 3:\b0\par
+103 Vikram\par
+6000.00\par
+46000.00\par
+\b Sample Input 4:\b0\par
+104\par
+Meera\par
+25000\par
+10\par
+\b Sample Output 4:\b0\par
+104 Meera\par
+1250.00\par
+26250.00\par
+\b Sample Input 5:\b0\par
+105\par
+Robert\par
+50000\par
+30\par
+\b Sample Output 5:\b0\par
+105 Robert\par
+5000.00\par
+55000.00\par
+\b Sample Input 6:\b0\par
+106\par
+Nivetha\par
+60000\par
+31\par
+\b Sample Output 6:\b0\par
+106 Nivetha\par
+9000.00\par
+69000.00\par
+\cf2\b Constraints\cf0\b0\par
+1 \f2\u8804? employeeId \u8804? 10\f3\u8310?\par
+1 \u8804? employeeName.length() \u8804? 50\par
+1000 \u8804? basicSalary \u8804? 10\u8311?\par
+0 \u8804? distance \u8804? 500\par
+Single inheritance must be implemented.\par
+Parent class variables must not be redeclared in the child class.\par
+The child class constructor must invoke the parent class constructor.\par
+Expected time complexity: O(1).\par
+\cf2\b\f4\lang1033 Program:\par
+\cf0\b0 import java.util.*;\par
+public class Main\{\par
+    public static void main(String[] args)\{\par
+        Scanner sc=new Scanner(System.in);\par
+       int id=sc.nextInt();\par
+        sc.nextLine();\par
+        String name=sc.nextLine();\par
+        double salary=sc.nextDouble();\par
+        int distance=sc.nextInt();\par
+TransportEmployee t=new TransportEmployee(id,name,salary,distance);\par
+        t.displaySalaryDetails();\par
+    \}\par
+\}\par
+class Employee\{\par
+    int employeeId;\par
+    String employeeName;\par
+    double basicSalary;\par
+Employee(int id,String name,double salary)\{\par
+        employeeId=id;\par
+        employeeName=name;\par
+        basicSalary=salary;\par
+    \}\par
+void displayEmployee()\{\par
+        System.out.println(employeeId+" "+employeeName);\par
+    \}\par
+\}\par
+class TransportEmployee extends Employee\{\par
+    int distance;\par
+TransportEmployee(int id,String name,double salary,int distance)\{\par
+        super(id,name,salary);\par
+        this.distance=distance;\par
+    \}\par
+double calculateAllowance()\{\par
+        double rate=0;\par
+        if(distance<=10)\{\par
+            rate=5;\par
+        \}\par
+        else if(distance<=30)\{\par
+            rate=10;\par
+        \}\par
+        else\{\par
+            rate=15;\par
+        \}\par
+        return basicSalary*rate/100;\par
+    \}\par
+double calculateFinalSalary()\{\par
+        return basicSalary+calculateAllowance();\par
+    \}\par
+void displaySalaryDetails()\{\par
+        displayEmployee();\par
+        System.out.printf("%.2f%n",calculateAllowance());\par
+        System.out.printf("%.2f%n",calculateFinalSalary());\par
+    \}\par
+\}\par
+--------------------------------------------------------------------------------------------------------\par
+\cf2\b 7.The International Student Certification System\par
+\cf0\b0 Concepts: Multilevel inheritance, constructor chaining and inherited member accessibility.\par
+\cf2\b Problem Statement\cf0\b0\par
+An international educational institution introduces a professional certification programme for students completing both academic and technical training.\par
+The institution already maintains a basic student information system containing registration numbers and student names. A separate academic module maintains the marks obtained by each student in three subjects.\par
+The certification department wants to extend these existing modules to determine whether a student qualifies for professional certification.\par
+A student qualifies for a Gold certificate if the average mark is at least 85, a Silver certificate if the average is at least 70, and a Bronze certificate if the average is at least 50.\par
+However, a student who scores below 40 in any individual subject is not eligible for certification, irrespective of the average mark.\par
+Write a Java program to integrate student information, academic performance and certification eligibility using a three-level inheritance structure.\par
+\cf2\b Class and Method Requirements\par
+\cf0\b0 Class 1: Student\par
+\cf2\b Variables:\cf0\b0\par
+int registerNumber\par
+String studentName\par
+\cf2\b Method:\cf0\b0\par
+- void displayStudent()\par
+Class 2: AcademicRecord extends Student\par
+\cf2\b Variables:\cf0\b0\par
+int mark1\par
+int mark2\par
+int mark3\par
+\cf2\b Methods:\cf0\b0\par
+int calculateTotal()\par
+double calculateAverage()\par
+Class 3: Certification extends AcademicRecord\par
+\cf2\b Methods:\cf0\b0\par
+String determineCertificate()\par
+void displayResult()\par
+Every class must contain an appropriate parameterized constructor.\par
+Student\par
+Personal information\par
+AcademicRecord\par
+Marks, total and average\par
+Certification\par
+Eligibility and final certificate\par
+\cf2\b Input Format\cf0\b0\par
+The first line contains the registration number.\par
+The second line contains the student name.\par
+The third line contains three space-separated subject marks.\par
+\cf2\b Output Format\cf0\b0\par
+The first line contains the registration number and student name.\par
+The second line contains the total marks.\par
+The third line contains the average rounded to two decimal places.\par
+The fourth line contains Gold, Silver, Bronze or Not Eligible.\par
+\b Sample Input 1:\b0\par
+101\par
+Sophia\par
+90 85 95\par
+\b Sample Output 1:\b0\par
+101 Sophia\par
+270\par
+90.00\par
+Gold\par
+\b Sample Input 2:\b0\par
+102\par
+Kavin\par
+70 75 80\par
+\b Sample Output 2:\b0\par
+102 Kavin\par
+225\par
+75.00\par
+Silver\par
+\b Sample Input 3:\b0\par
+103\par
+Daniel\par
+50 60 55\par
+\b Sample Output 3:\b0\par
+103 Daniel\par
+165\par
+55.00\par
+Bronze\par
+\b Sample Input 4:\b0\par
+104\par
+Priyanka\par
+100 100 30\par
+\b Sample Output 4:\b0\par
+104 Priyanka\par
+230\par
+76.67\par
+Not Eligible\par
+\b Sample Input 5:\b0\par
+105\par
+Thomas\par
+40 40 40\par
+\b Sample Output 5:\b0\par
+105 Thomas\par
+120\par
+40.00\par
+Not Eligible\par
+\b Sample Input 6:\b0\par
+106\par
+Ananya\par
+85 85 85\par
+\b Sample Output 6:\b0\par
+106 Ananya\par
+255\par
+85.00\par
+Gold\par
+\cf2\b Constraints\cf0\b0\par
+1 \u8804? registerNumber \u8804? 10\u8310?\par
+1 \u8804? studentName.length() \u8804? 50\par
+0 \u8804? mark1, mark2, mark3 \u8804? 100\par
+Multilevel inheritance must be implemented.\par
+Constructor chaining must be implemented using super.\par
+Total and average calculations must be performed in AcademicRecord.\par
+Certification eligibility must be determined in Certification.\par
+Expected time complexity: O(1).\par
+\cf2\b Program:\cf0\b0\par
+import java.util.*;\par
+class Student\{\par
+    int registerNumber;\par
+    String studentName;\par
+Student(int r,String n)\{\par
+        registerNumber=r;\par
+        studentName=n;\par
+    \}\par
+void displayStudent()\{\par
+        System.out.println(registerNumber+" "+studentName);\par
+    \}\par
+\}\par
+class AcademicRecord extends Student \{\par
+    int mark1,mark2,mark3;\par
+AcademicRecord(int r,String n,int m1,int m2,int m3) \{\par
+        super(r,n);\par
+        mark1=m1;\par
+        mark2=m2;\par
+        mark3=m3;\par
+    \}\par
+int calculateTotal()\{\par
+        return mark1+mark2+mark3;\par
+    \}\par
+double calculateAverage()\{\par
+        return calculateTotal()/3.0;\par
+    \}\par
+\}\par
+class Certification extends AcademicRecord\{\par
+Certification(int r,String n,int m1,int m2,int m3)\{\par
+        super(r,n,m1,m2,m3);\par
+    \}\par
+String determineCertificate()\{\par
+        if (mark1<40| mark2<40||mark3<40)\{\par
+            return "Not Eligible";\par
+        \}\par
+double avg=calculateAverage();\par
+if(avg>=85)\{\par
+        return "Gold";\par
+        \} else if(avg> 70)\{\par
+            return "Silver";\par
+        \} else if(avg>=50)\{\par
+            return "Bronze";\par
+        \} else \{\par
+            return "Not Eligible";\par
+        \}\par
+    \}\par
+void displayResult()\{\par
+        displayStudent();\par
+        System.out.println(calculateTotal());\par
+        System.out.printf("%.2f%n", calculateAverage());\par
+        System.out.println(determineCertificate());\par
+    \}\par
+\}\par
+public class Main \{\par
+    public static void main(String[] args) \{\par
+        Scanner sc=new Scanner(System.in);\par
+        int r=sc.nextInt();\par
+        sc.nextLine();\par
+        String n=sc.nextLine();\par
+        int m1=sc.nextInt();\par
+        int m2=sc.nextInt();\par
+        int m3 =sc.nextInt();\par
+Certification c=new Certification(r,n,m1,m2,m3);\par
+c.displayResult();\par
+    \}\par
+\}\par
+--------------------------------------------------------------------------------------------------------\f0\par
+\par
+\lang9\par
+}
+ 
